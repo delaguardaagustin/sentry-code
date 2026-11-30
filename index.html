@@ -50,7 +50,7 @@
   --serif:"Ibarra Real Nova","Iowan Old Style","Palatino Linotype",Georgia,serif;
   --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --ancho:1200px;--margen:clamp(20px,4.4vw,44px);
-  --retrato:128px; /* tamaño de la foto en celular; en computador se cambia más abajo. La foto actual mide 577 px: aguanta hasta unos 280px */
+  --retrato:52px; /* tamaño de la foto junto al saludo de la portada; en celular se cambia más abajo */
   --salida:cubic-bezier(.16,1,.3,1);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -91,40 +91,56 @@ p{margin:0;text-wrap:pretty}
 .menu a:not(.boton){font-size:.95rem;font-weight:500;color:var(--suave);text-decoration:none;padding:12px 2px;transition:color .2s}
 .menu a:not(.boton):hover{color:var(--texto)}
 
-/* ---------- portada ---------- */
-.portada{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:92px 0 44px}
-.portada-rejilla{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(20px,3vw,48px);align-items:center}
-.portada-texto{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(18px,2.2vw,30px);align-items:center}
-.portada-texto>*{grid-column:2}
-.retrato{grid-column:1;grid-row:1;width:var(--retrato);height:var(--retrato);border-radius:50%;object-fit:cover;outline:1px solid rgba(216,172,84,.85);outline-offset:5px;box-shadow:0 20px 36px -18px #000}
-.portada h1{font-size:clamp(3.4rem,6.6vw,5.9rem);line-height:.96;letter-spacing:-.018em}
-.portada h1 em{font-style:italic;color:var(--oro)}
-.oferta{font-size:clamp(1.12rem,1.5vw,1.3rem);line-height:1.5;color:#e1e6eb;max-width:31em;margin-top:.9em}
-.hago{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:18px;font-weight:600;color:var(--suave)}
-.rota{display:inline-grid;position:relative;overflow:hidden;border:1px solid var(--linea-2);border-radius:999px;padding:7px 16px 7px 30px;color:var(--texto)}
-.rota::before{content:"";position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--celeste)}
-.rota span{grid-area:1/1;white-space:nowrap;opacity:0;animation:rota 10s infinite both}
-.rota span:nth-child(2){animation-delay:2.5s}
-.rota span:nth-child(3){animation-delay:5s}
-.rota span:nth-child(4){animation-delay:7.5s}
-@keyframes rota{0%{opacity:0;transform:translateY(70%)}4%,23%{opacity:1;transform:none}27%,100%{opacity:0;transform:translateY(-70%)}}
-.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.precio-portada{margin-top:16px;font-size:.98rem;color:var(--suave);max-width:34em}
-.precio-portada strong{color:var(--texto);font-weight:700}
+/* ---------- portada: la oferta completa en la primera pantalla ---------- */
+.portada{position:relative;overflow:hidden;display:flex;align-items:center;padding:96px 0 48px}
+.portada-rejilla{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,64px);align-items:center}
+.saludo{display:flex;align-items:center;gap:14px;font-size:1rem;color:var(--suave)}
+.saludo strong{color:var(--texto);font-weight:700}
+.retrato{flex:none;width:var(--retrato);height:var(--retrato);border-radius:50%;object-fit:cover;outline:1px solid rgba(216,172,84,.85);outline-offset:3px}
+.portada h1{margin-top:18px;font-size:clamp(2.4rem,3.9vw,3.7rem);line-height:1.02;letter-spacing:-.018em}
+.portada h1 em{display:block;font-style:italic;color:var(--oro)}
+.oferta{font-size:clamp(1.08rem,1.35vw,1.22rem);line-height:1.5;color:#dfe4e9;max-width:33em;margin-top:18px}
 
-/* el escudo: imagen fija debajo, lienzo 3D encima cuando el equipo puede con él */
+/* la ficha del precio: lo que cuesta y lo que trae, sin buscarlo */
+.ficha{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px clamp(20px,2.4vw,30px);margin-top:24px;padding:18px clamp(18px,2vw,24px);border:1px solid var(--linea-2);border-radius:16px;background:rgba(255,255,255,.025);max-width:34rem}
+.ficha-precio{display:flex;flex-direction:column;padding-right:clamp(20px,2.4vw,30px);border-right:1px solid var(--linea)}
+.ficha-precio strong{font:500 clamp(2.5rem,3.6vw,3.1rem)/1 var(--serif);letter-spacing:-.02em;color:var(--texto)}
+.ficha-precio span{margin-top:6px;font-size:.9rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--oro)}
+.ficha-lista{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:.98rem;line-height:1.4}
+.ficha-lista li{position:relative;padding-left:24px}
+.ficha-lista li::before{content:"";position:absolute;left:3px;top:.42em;width:10px;height:5px;border-left:2px solid var(--oro);border-bottom:2px solid var(--oro);transform:rotate(-45deg)}
+.ficha-lista .opcional{color:var(--suave)}
+.ficha-lista .opcional::before{border-color:var(--celeste)}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.tambien{margin-top:14px;font-size:.96rem;color:var(--suave)}
+.tambien a{color:var(--texto);text-underline-offset:.25em;text-decoration-color:var(--linea-2);transition:color .2s,text-decoration-color .2s}
+.tambien a:hover{color:var(--oro-claro);text-decoration-color:currentColor}
+
+/* la vitrina: una página real de un cliente, en computador y en celular */
+.vitrina{position:relative;display:block;width:100%;max-width:620px;justify-self:end;padding:0 0 9% 0;text-decoration:none}
+.navegador{display:block;border-radius:12px;border:1px solid var(--linea-2);background:#161b20;overflow:hidden;box-shadow:0 30px 46px -30px #000;transition:transform .45s var(--salida)}
+.navegador-barra{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--linea)}
+.navegador-barra i{width:9px;height:9px;border-radius:50%;background:#3a434d}
+.navegador-barra span{display:flex;align-items:center;gap:8px;margin-left:10px;flex:1;min-width:0;padding:5px 12px;border-radius:999px;background:#0c1013;font-size:.8rem;font-weight:600;color:var(--suave);white-space:nowrap;overflow:hidden}
+.navegador-barra span::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--celeste)}
+.navegador img{width:100%;aspect-ratio:1152/720;object-fit:cover}
+.vitrina .cel{position:absolute;right:-2%;bottom:0;width:25%;aspect-ratio:360/780;object-fit:cover;border-radius:18px;border:5px solid #05070a;outline:1px solid var(--linea-2);background:#000;box-shadow:0 28px 48px -20px #000;transition:transform .45s var(--salida)}
+.vitrina:hover .navegador{transform:translateY(-2px)}
+.vitrina:hover .cel{transform:translateY(-8px)}
+
+/* el escudo del cierre: imagen fija debajo, lienzo 3D encima cuando el equipo puede con él */
 .escudo{position:relative;aspect-ratio:1;width:100%;max-width:560px;justify-self:end;pointer-events:none}
 .escudo img,.escudo canvas{position:absolute;inset:0;width:100%;height:100%}
 .escudo img{mix-blend-mode:screen;transition:opacity .6s} /* la imagen viene sobre negro puro: screen lo vuelve invisible */
 .escudo.con-3d img{opacity:0}
 
-/* ---------- franja de servicios ---------- */
-.franja{display:flex;overflow:hidden;border-block:1px solid var(--linea);padding:18px 0;user-select:none}
-.franja-pista{display:flex;flex:none;align-items:center;margin:0;padding:0;list-style:none;animation:franja 48s linear infinite}
-.franja-pista li{display:flex;align-items:center;white-space:nowrap;font:italic 500 clamp(1.5rem,3.4vw,2.5rem)/1.15 var(--serif)}
-.franja-pista li::after{content:"";width:.56em;height:.24em;margin:0 .7em;background:radial-gradient(circle at .12em 50%,var(--celeste) .1em,transparent .115em),radial-gradient(circle at .44em 50%,var(--celeste) .1em,transparent .115em)}
-.franja:hover .franja-pista{animation-play-state:paused}
-@keyframes franja{to{transform:translateX(-100%)}}
+/* ---------- prueba: los clientes que ya tienen su página ---------- */
+.prueba{border-block:1px solid var(--linea);padding:22px 0}
+.prueba .ancho{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px clamp(20px,3vw,40px)}
+.prueba-titulo{flex:none;font-family:var(--sans);font-size:.95rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--oro)}
+.prueba-lista{flex:1 1 30rem;display:flex;flex-wrap:wrap;gap:6px 0;margin:0;padding:0;list-style:none;font:italic 500 clamp(1.12rem,1.5vw,1.3rem)/1.3 var(--serif);color:var(--texto)}
+.prueba-lista li{white-space:nowrap}
+.prueba-lista li:not(:last-child)::after{content:"·";margin:0 .55em;color:var(--celeste);font-style:normal}
 
 /* ---------- secciones ---------- */
 .seccion{padding:clamp(72px,10vw,132px) 0}
@@ -135,17 +151,20 @@ p{margin:0;text-wrap:pretty}
 .nuevo{font:700 .875rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--celeste);margin-left:10px;vertical-align:.3em;white-space:nowrap}
 
 /* ---------- trabajos ---------- */
-.obras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(56px,7vw,96px) clamp(32px,5vw,72px);margin-top:clamp(40px,6vw,72px)}
-.obra:nth-child(even){margin-top:clamp(48px,8vw,120px)}
-.obra-vista{position:relative;display:block;margin-bottom:36px}
+.obras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(48px,5vw,72px) clamp(24px,3vw,44px);margin-top:clamp(40px,6vw,72px)}
+.obra-vista{position:relative;display:block;margin-bottom:30px}
+/* la primera obra va a lo ancho: captura grande a la izquierda y el texto al lado */
+.obra.destacada{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:0 clamp(28px,4vw,64px);align-items:center;padding-bottom:clamp(36px,4vw,56px);border-bottom:1px solid var(--linea)}
+.obra.destacada .obra-vista{margin-bottom:22px}
+.obra.destacada h3{font-size:clamp(2rem,3.4vw,2.8rem)}
 .obra-vista .pc{width:100%;border-radius:10px;border:1px solid var(--linea);background:var(--plano)}
 .obra-vista .cel{position:absolute;right:5%;bottom:-22px;width:21%;border-radius:14px;border:4px solid #05070a;outline:1px solid var(--linea-2);background:#000;box-shadow:0 22px 40px -18px #000}
 .obra-vista .pc,.obra-vista .cel{transition:transform .9s var(--salida)}
 .js .obra:not(.vista) .pc{transform:scale(.975)}
 .js .obra:not(.vista) .cel{transform:translateY(30px)}
 .obra-vista:hover .cel{transform:translateY(-8px)}
-.obra h3{font-size:clamp(1.7rem,2.6vw,2.15rem);line-height:1.05;font-weight:600}
-.rubro{margin-top:6px;font:italic 500 1.14rem/1.3 var(--serif);color:var(--suave)}
+.obra h3{font-size:clamp(1.5rem,2vw,1.8rem);line-height:1.08;font-weight:600}
+.rubro{margin-top:6px;font:italic 500 1.1rem/1.3 var(--serif);color:var(--suave)}
 .obra .que{margin-top:12px;color:var(--suave);max-width:34em}
 .datos{display:flex;flex-wrap:wrap;gap:2px 16px;margin:12px 0 0;padding:0;list-style:none;font-size:.94rem;font-weight:600}
 .datos li{display:flex;align-items:center;gap:8px}
@@ -284,25 +303,42 @@ p{margin:0;text-wrap:pretty}
 .pie a{display:inline-flex;align-items:center;min-height:44px;color:var(--suave);text-underline-offset:.25em;text-decoration-color:var(--linea-2)}
 .pie a:hover{color:var(--texto)}
 
+/* ---------- botón fijo de WhatsApp en el celular: aparece al dejar atrás la portada ---------- */
+.barra-wa{display:none}
+
 /* ---------- computador ---------- */
 @media (min-width:900px){
-  :root{--retrato:168px}
-  .portada{min-height:calc(100vh - 77px);min-height:calc(100svh - 77px)} /* deja asomar la franja de servicios en la primera pantalla */
+  :root{--retrato:52px}
+  .portada{min-height:calc(100vh - 70px);min-height:calc(100svh - 70px)} /* deja asomar la franja de clientes en la primera pantalla */
+}
+@media (min-width:900px) and (max-width:1099px){
+  .obras{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 /* ---------- celular y tableta ---------- */
 @media (max-width:899px){
+  :root{--retrato:46px}
   .menu a:not(.boton){display:none}
-  .portada{min-height:0;align-items:flex-start}
-  .portada-rejilla,.portada-texto{display:block}
-  .portada-texto{position:relative;z-index:1}
-  .retrato{margin-bottom:22px}
-  .portada h1{font-size:clamp(3.25rem,15.6vw,5.5rem)}
-  .escudo-portada{position:absolute;top:46px;right:-44px;width:clamp(262px,44vw,400px);max-width:none} /* sin z-index: si se le pone, la imagen fija deja de fundirse con el fondo */
+  .portada{padding:84px 0 36px}
+  .portada-rejilla{grid-template-columns:minmax(0,1fr);gap:40px}
+  .portada h1{margin-top:18px;font-size:clamp(2.35rem,10.4vw,3.6rem);line-height:1.02}
+  .oferta{margin-top:14px}
+  .ficha{grid-template-columns:minmax(0,1fr);margin-top:20px;padding:16px 18px}
+  .ficha-precio{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:0 0 12px;margin-bottom:6px;border-right:0;border-bottom:1px solid var(--linea)}
+  .ficha-precio span{margin-top:0}
+  .ficha-lista{font-size:.94rem}
+  .vitrina{justify-self:stretch;max-width:560px;padding-bottom:12%}
+  .vitrina .cel{right:0;width:27%}
   .acciones .boton{flex:1 1 auto;padding:0 16px;gap:8px;font-size:.97rem}
   .cierre .acciones .boton{flex:0 1 auto}
-  .obras{grid-template-columns:1fr}
-  .obra:nth-child(even){margin-top:0}
+  .prueba .ancho{display:block}
+  .prueba-lista{margin-top:8px}
+  .obras{grid-template-columns:minmax(0,1fr)}
+  .obra.destacada{display:block}
+  .barra-wa{display:flex;position:fixed;z-index:40;left:0;right:0;bottom:0;padding:10px var(--margen) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(12,15,18,.96);border-top:1px solid var(--linea);transform:translateY(110%);visibility:hidden;transition:transform .35s var(--salida),visibility 0s .35s}
+  .barra-wa.visible{transform:none;visibility:visible;transition:transform .35s var(--salida),visibility 0s}
+  .barra-wa .boton{flex:1}
+  .pie{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
   .quien-rejilla,.planes,.faq{grid-template-columns:1fr}
   .faq h2{position:static}
   .servicio{grid-template-columns:54px minmax(0,1fr);gap:0 14px;padding:26px 0}
@@ -329,18 +365,9 @@ p{margin:0;text-wrap:pretty}
 /* ---------- quien pidió menos movimiento ---------- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .hago{display:block}
-  .rota{display:inline;border:0;padding:0;overflow:visible}
-  .rota::before{display:none}
-  .rota span{animation:none;opacity:1;white-space:normal}
-  .rota span+span::before{content:" · ";color:var(--celeste)}
-  .franja{flex-wrap:wrap}
-  .franja-pista{animation:none;flex:1 1 100%;flex-wrap:wrap;justify-content:center;gap:10px 0;padding-inline:var(--margen)}
-  .franja-pista[aria-hidden]{display:none}
-  .franja-pista li:last-child::after{display:none}
   .dibujo *{animation:none!important}
-  .boton,.enlace svg,.obra-vista .pc,.obra-vista .cel,.faq summary::after,.escudo img{transition:none}
-  .js .obra:not(.vista) .pc,.js .obra:not(.vista) .cel,.obra-vista:hover .cel,.boton.oro:hover{transform:none}
+  .boton,.enlace svg,.obra-vista .pc,.obra-vista .cel,.faq summary::after,.escudo img,.navegador,.vitrina .cel,.barra-wa{transition:none}
+  .js .obra:not(.vista) .pc,.js .obra:not(.vista) .cel,.obra-vista:hover .cel,.boton.oro:hover,.vitrina:hover .navegador,.vitrina:hover .cel{transform:none}
 }
 </style>
 <script>(function(){try{if(location.search.indexOf('yo=1')>-1)localStorage.setItem('soy-de-la-casa','1');if(localStorage.getItem('soy-de-la-casa'))return;}catch(e){}
@@ -361,11 +388,11 @@ p{margin:0;text-wrap:pretty}
     <a class="marca" href="#inicio"><img src="nuevo/assets/logo-marca.webp" width="96" height="96" alt="">SENTRY-CODE</a>
     <nav class="menu" aria-label="Secciones">
       <a href="#trabajos">Trabajos</a>
-      <a href="#servicios">Servicios</a>
       <a href="#como-trabajo">Cómo trabajo</a>
       <a href="#precios">Precios</a>
+      <a href="#servicios">Servicios</a>
       <a href="#preguntas">Preguntas</a>
-      <a class="boton oro chico" href="https://wa.me/56974479565?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20cotizar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escribirme</a>
+      <a class="boton oro chico" href="https://wa.me/56974479565?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20cotizar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
     </nav>
   </div>
 </header>
@@ -375,37 +402,42 @@ p{margin:0;text-wrap:pretty}
   <section class="portada" id="inicio">
     <div class="ancho portada-rejilla">
       <div class="portada-texto">
-        <!-- FOTO DE AGUSTÍN
-             Hoy es la de LinkedIn (200 × 200 px); por eso se muestra chica: más grande se vería borrosa.
-             Para cambiarla por una mejor:
-               1. Guarde la foto nueva, cuadrada y de al menos 720 × 720 px, dentro de assets/ (por ejemplo assets/agustin.jpg).
-               2. Cambie aquí src, width y height, y haga lo mismo en la firma de «Quién soy», más abajo.
-               3. En el CSS, suba --retrato (hoy 112px en celular y 132px en computador) hasta 180px como máximo. -->
-        <img class="retrato" src="nuevo/assets/agustin-linkedin.jpg" width="577" height="577" alt="Agustín de la Guarda" fetchpriority="high">
-        <h1>Hola,<br>soy <em>Agustín</em>.</h1>
-        <p class="oferta">Le armo la página web de su negocio antes de que pague. La ve publicada y, si no le gusta, no la paga.</p>
-        <p class="hago">Hago <span class="rota" aria-hidden="true"><span>páginas web</span><span>sistemas a medida</span><span>automatizaciones</span><span>revisión legal Ley 21.719</span></span><span class="solo-lector">páginas web, sistemas a medida, automatizaciones y revisión legal Ley 21.719</span></p>
+        <!-- FOTO DE AGUSTÍN: hoy es la de LinkedIn (577 × 577 px). Si la cambia, cambie también la de la firma en «Quién soy». -->
+        <p class="saludo"><img class="retrato" src="nuevo/assets/agustin-linkedin.jpg" width="577" height="577" alt="" fetchpriority="high"><span>Hola, soy <strong>Agustín de la Guarda</strong>, de SENTRY-CODE.</span></p>
+        <h1>La página web de su negocio, <em>hecha antes de que pague.</em></h1>
+        <p class="oferta">La armo con sus fotos, sus servicios y sus reseñas, y se la mando publicada. La recorre en su celular y, si no le gusta, no paga nada.</p>
+        <div class="ficha">
+          <p class="ficha-precio"><strong>$80.000</strong><span>Pago único</span></p>
+          <ul class="ficha-lista">
+            <li>Dominio .cl y hosting por un año</li>
+            <li>3 meses de cambios sin costo</li>
+            <li class="opcional">Mantención opcional: $15.000 al mes, desde el 4.º mes</li>
+          </ul>
+        </div>
         <div class="acciones">
-          <a class="boton oro" href="https://wa.me/56974479565?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20la%20p%C3%A1gina%20de%20mi%20negocio" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir mi demo</a>
+          <a class="boton oro" href="https://wa.me/56974479565?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20la%20p%C3%A1gina%20de%20mi%20negocio" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir mi demo por WhatsApp</a>
           <a class="boton" href="#trabajos">Ver trabajos<svg class="trazo" aria-hidden="true"><use href="#i-baja"/></svg></a>
         </div>
-        <p class="precio-portada"><strong>Página web: $80.000</strong>, pago único. Incluye hosting, dominio .cl por un año y 3 meses de cambios.</p>
+        <p class="tambien">También hago <a href="#servicios">sistemas a medida, automatizaciones y soporte de PC</a>.</p>
       </div>
-      <div class="escudo escudo-portada" id="escudo-portada" aria-hidden="true"><img src="nuevo/assets/escudo-fijo.webp" width="640" height="640" alt=""></div>
+      <a class="vitrina" href="https://carlaashly.cl/" target="_blank" rel="noopener" aria-label="Ver en vivo carlaashly.cl, una página hecha para un cliente (se abre en otra pestaña)">
+        <span class="navegador" aria-hidden="true">
+          <span class="navegador-barra"><i></i><i></i><i></i><span>carlaashly.cl</span></span>
+          <img src="assets/trabajos/carla-ashly-pc.webp" width="1152" height="720" decoding="async" alt="">
+        </span>
+        <img class="cel" src="assets/trabajos/carla-ashly.jpg" width="360" height="780" decoding="async" alt="">
+      </a>
     </div>
   </section>
 
-  <div class="franja">
-    <ul class="franja-pista" aria-label="Servicios">
-      <li>Páginas web</li><li>Automatizaciones</li><li>Sistemas a medida</li><li>Soporte de PC</li><li>Revisión legal Ley 21.719</li><li>Bot de WhatsApp</li><li>Su negocio en Google</li><li>Tareas internas automáticas</li><li>Recepcionista IA</li><li>Carta digital con QR</li><li>Informe de visitas</li>
-    </ul>
-    <ul class="franja-pista" aria-hidden="true">
-      <li>Páginas web</li><li>Automatizaciones</li><li>Sistemas a medida</li><li>Soporte de PC</li><li>Revisión legal Ley 21.719</li><li>Bot de WhatsApp</li><li>Su negocio en Google</li><li>Tareas internas automáticas</li><li>Recepcionista IA</li><li>Carta digital con QR</li><li>Informe de visitas</li>
-    </ul>
-    <ul class="franja-pista" aria-hidden="true">
-      <li>Páginas web</li><li>Automatizaciones</li><li>Sistemas a medida</li><li>Soporte de PC</li><li>Revisión legal Ley 21.719</li><li>Bot de WhatsApp</li><li>Su negocio en Google</li><li>Tareas internas automáticas</li><li>Recepcionista IA</li><li>Carta digital con QR</li><li>Informe de visitas</li>
-    </ul>
-  </div>
+  <section class="prueba" aria-label="Clientes con su página publicada">
+    <div class="ancho">
+      <h2 class="prueba-titulo">13 páginas publicadas y en uso</h2>
+      <ul class="prueba-lista">
+        <li>Viva Sushi</li><li>Transportes Obelisco</li><li>Carla Ashly</li><li>Construcciones JM</li><li>Residencia Senior Wall</li><li>Festival Pewma Antü</li><li>Arte Costura</li><li>Enmarcaciones Arte Fénix</li><li>Grúas Pro Express</li><li>Zona Bikers</li><li>Reparación de Espejos</li><li>Pastelería Los Avellanos</li><li>Sucu Store</li>
+      </ul>
+    </div>
+  </section>
 
   <section class="seccion" id="trabajos">
     <div class="ancho">
@@ -414,16 +446,18 @@ p{margin:0;text-wrap:pretty}
         <p>Trece sitios de clientes reales, publicados y con sus clientes usándolos. Abra cualquiera: están en vivo.</p>
       </div>
       <div class="obras">
-        <article class="obra">
+        <article class="obra destacada">
           <a class="obra-vista" href="https://www.vivasushi.cl/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <img class="pc" src="assets/trabajos/viva-sushi-pc.webp" width="1152" height="720" loading="lazy" decoding="async" alt="">
             <img class="cel" src="assets/trabajos/viva-sushi.jpg" width="360" height="780" loading="lazy" decoding="async" alt="">
           </a>
-          <h3>Viva Sushi</h3>
-          <p class="rubro">Sushería · San Ramón</p>
-          <p class="que">Página de pedidos con la carta completa y buscador. El cliente arma su pedido para servir, llevar o delivery y le llega por WhatsApp ya escrito.</p>
-          <ul class="datos"><li>153 productos</li><li>6 medios de pago</li><li>Dominio propio</li></ul>
-          <a class="enlace" href="https://www.vivasushi.cl/" target="_blank" rel="noopener">vivasushi.cl<span class="solo-lector"> (se abre en otra pestaña)</span><svg aria-hidden="true"><use href="#i-sale"/></svg></a>
+          <div class="obra-texto">
+            <h3>Viva Sushi</h3>
+            <p class="rubro">Sushería · San Ramón</p>
+            <p class="que">Página de pedidos con la carta completa y buscador. El cliente arma su pedido para servir, llevar o delivery y le llega por WhatsApp ya escrito.</p>
+            <ul class="datos"><li>153 productos</li><li>6 medios de pago</li><li>Dominio propio</li></ul>
+            <a class="enlace" href="https://www.vivasushi.cl/" target="_blank" rel="noopener">vivasushi.cl<span class="solo-lector"> (se abre en otra pestaña)</span><svg aria-hidden="true"><use href="#i-sale"/></svg></a>
+          </div>
         </article>
         <article class="obra">
           <a class="obra-vista" href="https://www.transportesobelisco.cl/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
@@ -570,6 +604,75 @@ p{margin:0;text-wrap:pretty}
         <p>Trabajo solo: quien le contesta el WhatsApp es el mismo que arma su página.</p>
         <p class="firma"><img src="nuevo/assets/agustin-linkedin.jpg" width="200" height="200" loading="lazy" decoding="async" alt="">Agustín</p>
       </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="como-trabajo">
+    <div class="ancho">
+      <div class="titulo">
+        <h2>Cómo trabajo, en cuatro pasos</h2>
+        <p>Así hago cada página web, desde el primer mensaje hasta que queda a su nombre.</p>
+      </div>
+      <ol class="pasos">
+        <li><span class="num" aria-hidden="true">1</span><h3>Le armo la página</h3><p>Me cuenta su rubro por WhatsApp, o me pasa su Instagram o su ficha de Google. La armo con sus fotos, sus servicios, sus reseñas y su forma de atender.</p></li>
+        <li><span class="num" aria-hidden="true">2</span><h3>La ve funcionando</h3><p>Le mando el enlace para que la recorra en el celular y en el computador, y pida los cambios que quiera.</p></li>
+        <li><span class="num" aria-hidden="true">3</span><h3>Si le gusta, la paga</h3><p>Recién ahí paga, una sola vez. Si no le gusta, no paga nada y la doy de baja.</p></li>
+        <li><span class="num" aria-hidden="true">4</span><h3>Publicada con su dominio en 48 horas</h3><p>Queda con su propio dominio .cl, con hosting y 3 meses de cambios incluidos.</p></li>
+      </ol>
+      <div class="garantia">
+        <p>Si no le gusta, <em>no paga nada.</em></p>
+        <a class="boton oro" href="https://wa.me/56974479565?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20la%20p%C3%A1gina%20de%20mi%20negocio" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quiero ver mi demo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion precios" id="precios">
+    <div class="ancho">
+      <div class="titulo">
+        <h2>Precios claros</h2>
+        <p>Tres formas de tener su negocio en internet, sin letra chica y sin pagar antes de ver la página.</p>
+      </div>
+      <div class="planes">
+        <article class="plan principal">
+          <h3>Página web</h3>
+          <p class="para">Para que lo encuentren y le escriban.</p>
+          <p class="monto">$80.000 <span>pago único</span></p>
+          <ul class="incluye">
+            <li>Diseño con su marca, fotos y servicios</li>
+            <li>Pedidos o reservas que llegan por WhatsApp</li>
+            <li>Dominio .cl por un año y hosting incluidos</li>
+            <li>3 meses de cambios sin costo</li>
+          </ul>
+          <a class="boton oro" href="https://wa.me/56974479565?text=Hola%2C%20me%20interesa%20la%20p%C3%A1gina%20web%20de%20%2480.000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir mi demo</a>
+        </article>
+        <div class="planes-lado">
+          <article class="plan">
+            <h3>Presencia completa<span class="nuevo">Recomendado</span></h3>
+            <p class="para">Para que lo encuentren, le escriban y le compren.</p>
+            <p class="monto chico">Se cotiza <span>según su negocio</span></p>
+            <ul class="incluye">
+              <li>Todo lo de la página web</li>
+              <li>Ficha de Google lista: horario, fotos y botón de reseñas</li>
+              <li>Apoyo con anuncios en Instagram y Facebook</li>
+              <li>El presupuesto de los anuncios lo define usted, aparte</li>
+            </ul>
+            <a class="enlace" href="https://wa.me/56974479565?text=Hola%2C%20me%20interesa%20el%20paquete%20Presencia%20completa%20%28web%20%2B%20Google%20%2B%20anuncios%29" target="_blank" rel="noopener">Cotizar paquete<svg aria-hidden="true"><use href="#i-sale"/></svg></a>
+          </article>
+          <article class="plan">
+            <h3>Plan mensual</h3>
+            <p class="para">Para que su página no quede quieta.</p>
+            <p class="monto chico">$15.000 <span>al mes, desde el 4.º mes</span></p>
+            <ul class="incluye">
+              <li>Cambios de precios, textos y fotos</li>
+              <li>Su ficha de Google al día</li>
+              <li>Reviso cada mes que todo funcione</li>
+              <li>Opcional: lo toma solo si lo necesita</li>
+            </ul>
+            <a class="enlace" href="https://wa.me/56974479565?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20del%20plan%20mensual%20de%20%2415.000" target="_blank" rel="noopener">Consultar<svg aria-hidden="true"><use href="#i-sale"/></svg></a>
+          </article>
+        </div>
+      </div>
+      <p class="letra">¿Necesita algo más grande? Automatizaciones y sistemas a medida se cotizan aparte. <a href="#servicios">Ver servicios</a></p>
     </div>
   </section>
 
@@ -727,75 +830,6 @@ p{margin:0;text-wrap:pretty}
     </div>
   </section>
 
-  <section class="seccion" id="como-trabajo" style="padding-top:0">
-    <div class="ancho">
-      <div class="titulo">
-        <h2>Cómo trabajo, en cuatro pasos</h2>
-        <p>Así hago cada página web, desde el primer mensaje hasta que queda a su nombre.</p>
-      </div>
-      <ol class="pasos">
-        <li><span class="num" aria-hidden="true">1</span><h3>Le armo la página</h3><p>Me cuenta su rubro por WhatsApp, o me pasa su Instagram o su ficha de Google. La armo con sus fotos, sus servicios, sus reseñas y su forma de atender.</p></li>
-        <li><span class="num" aria-hidden="true">2</span><h3>La ve funcionando</h3><p>Le mando el enlace para que la recorra en el celular y en el computador, y pida los cambios que quiera.</p></li>
-        <li><span class="num" aria-hidden="true">3</span><h3>Si le gusta, la paga</h3><p>Recién ahí paga, una sola vez. Si no le gusta, no paga nada y la doy de baja.</p></li>
-        <li><span class="num" aria-hidden="true">4</span><h3>Publicada con su dominio en 48 horas</h3><p>Queda con su propio dominio .cl, con hosting y 3 meses de cambios incluidos.</p></li>
-      </ol>
-      <div class="garantia">
-        <p>Si no le gusta, <em>no paga nada.</em></p>
-        <a class="boton oro" href="https://wa.me/56974479565?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20la%20p%C3%A1gina%20de%20mi%20negocio" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quiero ver mi demo</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="seccion precios" id="precios">
-    <div class="ancho">
-      <div class="titulo">
-        <h2>Precios claros</h2>
-        <p>Tres formas de tener su negocio en internet, sin letra chica y sin pagar antes de ver la página.</p>
-      </div>
-      <div class="planes">
-        <article class="plan principal">
-          <h3>Página web</h3>
-          <p class="para">Para que lo encuentren y le escriban.</p>
-          <p class="monto">$80.000 <span>pago único</span></p>
-          <ul class="incluye">
-            <li>Diseño con su marca, fotos y servicios</li>
-            <li>Pedidos o reservas que llegan por WhatsApp</li>
-            <li>Dominio .cl por un año y hosting incluidos</li>
-            <li>3 meses de cambios sin costo</li>
-          </ul>
-          <a class="boton oro" href="https://wa.me/56974479565?text=Hola%2C%20me%20interesa%20la%20p%C3%A1gina%20web%20de%20%2480.000" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir mi demo</a>
-        </article>
-        <div class="planes-lado">
-          <article class="plan">
-            <h3>Presencia completa<span class="nuevo">Recomendado</span></h3>
-            <p class="para">Para que lo encuentren, le escriban y le compren.</p>
-            <p class="monto chico">Se cotiza <span>según su negocio</span></p>
-            <ul class="incluye">
-              <li>Todo lo de la página web</li>
-              <li>Ficha de Google lista: horario, fotos y botón de reseñas</li>
-              <li>Apoyo con anuncios en Instagram y Facebook</li>
-              <li>El presupuesto de los anuncios lo define usted, aparte</li>
-            </ul>
-            <a class="enlace" href="https://wa.me/56974479565?text=Hola%2C%20me%20interesa%20el%20paquete%20Presencia%20completa%20%28web%20%2B%20Google%20%2B%20anuncios%29" target="_blank" rel="noopener">Cotizar paquete<svg aria-hidden="true"><use href="#i-sale"/></svg></a>
-          </article>
-          <article class="plan">
-            <h3>Plan mensual</h3>
-            <p class="para">Para que su página no quede quieta.</p>
-            <p class="monto chico">$15.000 <span>al mes, desde el 4.º mes</span></p>
-            <ul class="incluye">
-              <li>Cambios de precios, textos y fotos</li>
-              <li>Su ficha de Google al día</li>
-              <li>Reviso cada mes que todo funcione</li>
-              <li>Opcional: lo toma solo si lo necesita</li>
-            </ul>
-            <a class="enlace" href="https://wa.me/56974479565?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20del%20plan%20mensual%20de%20%2415.000" target="_blank" rel="noopener">Consultar<svg aria-hidden="true"><use href="#i-sale"/></svg></a>
-          </article>
-        </div>
-      </div>
-      <p class="letra">¿Necesita algo más grande? Automatizaciones y sistemas a medida se cotizan aparte. <a href="#servicios">Ver servicios</a></p>
-    </div>
-  </section>
-
   <section class="seccion" id="preguntas">
     <div class="ancho faq">
       <h2>Preguntas frecuentes</h2>
@@ -838,6 +872,11 @@ p{margin:0;text-wrap:pretty}
   </div>
 </footer>
 
+<!-- Botón fijo de WhatsApp: solo en celular y tableta, aparece al dejar atrás la portada y se esconde en el cierre -->
+<div class="barra-wa" id="barra-wa">
+  <a class="boton oro" href="https://wa.me/56974479565?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20la%20p%C3%A1gina%20de%20mi%20negocio" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir mi demo · $80.000</a>
+</div>
+
 <script>
 (() => {
   const d = document
@@ -871,12 +910,28 @@ p{margin:0;text-wrap:pretty}
     obras.forEach((el) => asentar.observe(el))
   } else obras.forEach((el) => el.classList.add('vista'))
 
+  // Botón fijo de WhatsApp en el celular: se muestra cuando ya no se ven los botones de la portada
+  // y se esconde al llegar al cierre, que tiene los suyos.
+  const barra = d.getElementById('barra-wa')
+  const botonesPortada = d.querySelector('.portada .acciones')
+  const cierre = d.getElementById('contacto')
+  if (barra && botonesPortada && cierre && 'IntersectionObserver' in window) {
+    const vistos = new Set()
+    const mirar = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target)))
+      const pasada = botonesPortada.getBoundingClientRect().bottom < 0
+      barra.classList.toggle('visible', pasada && !vistos.has(botonesPortada) && !vistos.has(cierre))
+    })
+    mirar.observe(botonesPortada)
+    mirar.observe(cierre)
+  }
+
   // El escudo 3D se pide recién cuando la página ya cargó, y solo si el equipo puede con él.
   // Con «reducir movimiento», ahorro de datos o un celular modesto, queda la imagen fija.
+  // Desde el 30-11 el escudo vive solo en el cierre: la portada muestra una página real de un cliente.
   const anfitriones = [
-    { el: d.getElementById('escudo-portada'), ref: d.getElementById('inicio'), modo: 'salida' },
     { el: d.getElementById('escudo-cierre'), ref: d.getElementById('escudo-cierre'), modo: 'entrada' },
-  ]
+  ].filter((a) => a.el)
   const conexion = navigator.connection || {}
   const modesto = conexion.saveData === true
     || (navigator.deviceMemory && navigator.deviceMemory <= 2)
