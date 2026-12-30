@@ -156,6 +156,8 @@ p{margin:0;text-wrap:pretty}
 /* la primera obra va a lo ancho: captura grande a la izquierda y el texto al lado */
 .obra.destacada{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:0 clamp(28px,4vw,64px);align-items:center;padding-bottom:clamp(36px,4vw,56px);border-bottom:1px solid var(--linea)}
 .obra.destacada .obra-vista{margin-bottom:22px}
+/* si la última obra queda sola en su fila, va al centro (con 3 columnas la primera es la destacada) */
+.obras .obra:last-child:nth-child(3n+2){grid-column:2}
 .obra.destacada h3{font-size:clamp(2rem,3.4vw,2.8rem)}
 .obra-vista .pc{width:100%;border-radius:10px;border:1px solid var(--linea);background:var(--plano)}
 .obra-vista .cel{position:absolute;right:5%;bottom:-22px;width:21%;border-radius:14px;border:4px solid #05070a;outline:1px solid var(--linea-2);background:#000;box-shadow:0 22px 40px -18px #000}
@@ -313,6 +315,8 @@ p{margin:0;text-wrap:pretty}
 }
 @media (min-width:900px) and (max-width:1099px){
   .obras{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .obras .obra:last-child:nth-child(3n+2){grid-column:auto}
+  .obras .obra:last-child:nth-child(2n){grid-column:1/-1;justify-self:center;width:calc(50% - clamp(12px,1.5vw,22px))}
 }
 
 /* ---------- celular y tableta ---------- */
@@ -334,6 +338,7 @@ p{margin:0;text-wrap:pretty}
   .prueba .ancho{display:block}
   .prueba-lista{margin-top:8px}
   .obras{grid-template-columns:minmax(0,1fr)}
+  .obras .obra:last-child:nth-child(n){grid-column:auto;width:auto}
   .obra.destacada{display:block}
   .barra-wa{display:flex;position:fixed;z-index:40;left:0;right:0;bottom:0;padding:10px var(--margen) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(12,15,18,.96);border-top:1px solid var(--linea);transform:translateY(110%);visibility:hidden;transition:transform .35s var(--salida),visibility 0s .35s}
   .barra-wa.visible{transform:none;visibility:visible;transition:transform .35s var(--salida),visibility 0s}
@@ -432,9 +437,9 @@ p{margin:0;text-wrap:pretty}
 
   <section class="prueba" aria-label="Clientes con su página publicada">
     <div class="ancho">
-      <h2 class="prueba-titulo">13 páginas publicadas y en uso</h2>
+      <h2 class="prueba-titulo">14 páginas publicadas y en uso</h2>
       <ul class="prueba-lista">
-        <li>Viva Sushi</li><li>Transportes Obelisco</li><li>Carla Ashly</li><li>Construcciones JM</li><li>Residencia Senior Wall</li><li>Festival Pewma Antü</li><li>Arte Costura</li><li>Enmarcaciones Arte Fénix</li><li>Grúas Pro Express</li><li>Zona Bikers</li><li>Reparación de Espejos</li><li>Pastelería Los Avellanos</li><li>Sucu Store</li>
+        <li>Viva Sushi</li><li>Tecnifem</li><li>Transportes Obelisco</li><li>Carla Ashly</li><li>Construcciones JM</li><li>Residencia Senior Wall</li><li>Festival Pewma Antü</li><li>Arte Costura</li><li>Enmarcaciones Arte Fénix</li><li>Grúas Pro Express</li><li>Zona Bikers</li><li>Reparación de Espejos</li><li>Pastelería Los Avellanos</li><li>Sucu Store</li>
       </ul>
     </div>
   </section>
@@ -443,7 +448,7 @@ p{margin:0;text-wrap:pretty}
     <div class="ancho">
       <div class="titulo">
         <h2>Trabajos reales, publicados y en uso.</h2>
-        <p>Trece sitios de clientes reales, publicados y con sus clientes usándolos. Abra cualquiera: están en vivo.</p>
+        <p>Catorce sitios de clientes reales, publicados y con sus clientes usándolos. Abra cualquiera: están en vivo.</p>
       </div>
       <div class="obras">
         <article class="obra destacada">
@@ -458,6 +463,17 @@ p{margin:0;text-wrap:pretty}
             <ul class="datos"><li>153 productos</li><li>6 medios de pago</li><li>Dominio propio</li></ul>
             <a class="enlace" href="https://www.vivasushi.cl/" target="_blank" rel="noopener">vivasushi.cl<span class="solo-lector"> (se abre en otra pestaña)</span><svg aria-hidden="true"><use href="#i-sale"/></svg></a>
           </div>
+        </article>
+        <article class="obra">
+          <a class="obra-vista" href="https://tecnifem.cl/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img class="pc" src="assets/trabajos/tecnifem-pc.webp" width="1152" height="720" loading="lazy" decoding="async" alt="">
+            <img class="cel" src="assets/trabajos/tecnifem.jpg" width="360" height="780" loading="lazy" decoding="async" alt="">
+          </a>
+          <h3>Tecnifem</h3>
+          <p class="rubro">Gasfitería y calefont · Talca</p>
+          <p class="que">Once servicios con «Ver qué incluye», cotización con una foto por WhatsApp y un panel donde la dueña cambia textos, fotos y servicios sin depender de nadie.</p>
+          <ul class="datos"><li>5,0 en Google</li><li>Panel para editar</li><li>Dominio propio</li></ul>
+          <a class="enlace" href="https://tecnifem.cl/" target="_blank" rel="noopener">tecnifem.cl<span class="solo-lector"> (se abre en otra pestaña)</span><svg aria-hidden="true"><use href="#i-sale"/></svg></a>
         </article>
         <article class="obra">
           <a class="obra-vista" href="https://www.transportesobelisco.cl/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
